@@ -1,24 +1,5 @@
 #include "invert.h"
 
-/*--------------------------------------------------------------------
- * Function : create_database
- * Description : Creates inverted search database from given files.
- *
- * Parameters :
- *      fhead -> Head pointer of file linked list
- *      arr   -> Hash table array
- *
- * Return :
- *      SUCCESS
- *
- * Logic :
- *      - Read each word from files
- *      - Generate hash index
- *      - Store words in hash table
- *      - Maintain:
- *          -> Main node for unique words
- *          -> Sub node for file details
- *------------------------------------------------------------------*/
 int create_database(filename_t *fhead, hash_t *arr)
 {
     /* Buffer to store word read from file */
@@ -38,10 +19,6 @@ int create_database(filename_t *fhead, hash_t *arr)
             temp = temp->link;
             continue;
         }
-
-        /*----------------------------------------------------------
-         * Read words one by one from file
-         *---------------------------------------------------------*/
         while (fscanf(fp, "%s", word) != EOF)
         {
             /* Generate hash index */
@@ -61,9 +38,6 @@ int create_database(filename_t *fhead, hash_t *arr)
                 mtemp = mtemp->link;
             }
 
-            /*------------------------------------------------------
-             * Word already exists in database
-             *-----------------------------------------------------*/
             if (mtemp)
             {
                 /* Traverse sub node list */
@@ -83,19 +57,11 @@ int create_database(filename_t *fhead, hash_t *arr)
                     stemp = stemp->link;
                 }
 
-                /*--------------------------------------------------
-                 * Same word in same file
-                 * Increment word count
-                 *-------------------------------------------------*/
+               
                 if (stemp)
                 {
                     stemp->word_count++;
                 }
-
-                /*--------------------------------------------------
-                 * Same word found in different file
-                 * Create new sub node
-                 *-------------------------------------------------*/
                 else
                 {
                     /* Create new sub node */
@@ -113,10 +79,6 @@ int create_database(filename_t *fhead, hash_t *arr)
                 }
             }
 
-            /*------------------------------------------------------
-             * Word not present in database
-             * Create new main node
-             *-----------------------------------------------------*/
             else
             {
                 /* Create main node */
